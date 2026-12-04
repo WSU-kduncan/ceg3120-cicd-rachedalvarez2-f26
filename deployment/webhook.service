@@ -1,0 +1,16 @@
+[Unit]
+Description=adnanh webhook listener that refreshes the trails site container
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+ExecStart=/usr/local/bin/webhook -hooks /home/ec2-user/deployment/hooks.json -port 9000 -verbose
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
