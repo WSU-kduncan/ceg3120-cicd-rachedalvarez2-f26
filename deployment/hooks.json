@@ -1,0 +1,63 @@
+[
+  {
+    "id": "refresh-site",
+    "execute-command": "/home/ec2-user/deployment/refresh.sh",
+    "command-working-directory": "/home/ec2-user/deployment",
+    "include-command-output-in-response": false,
+    "response-message": "Signature and workflow checks passed, refreshing container",
+    "trigger-rule": {
+      "and": [
+        {
+          "match": {
+            "type": "payload-hmac-sha256",
+            "secret": "a1a99f7be59ecbf3a2f66dbdc2a9172bd4cce4b4",
+            "parameter": {
+              "source": "header",
+              "name": "X-Hub-Signature-256"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "value",
+            "value": "workflow_run",
+            "parameter": {
+              "source": "header",
+              "name": "X-GitHub-Event"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "value",
+            "value": "completed",
+            "parameter": {
+              "source": "payload",
+              "name": "action"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "value",
+            "value": "success",
+            "parameter": {
+              "source": "payload",
+              "name": "workflow_run.conclusion"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "value",
+            "value": "Build and push site image",
+            "parameter": {
+              "source": "payload",
+              "name": "workflow_run.name"
+            }
+          }
+        }
+      ]
+    }
+  }
+]
